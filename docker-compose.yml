@@ -1,0 +1,12 @@
+services:
+  silupa:
+    build:
+      context: .
+      args:
+        VITE_GEMINI_API_KEY: ${VITE_GEMINI_API_KEY}
+        VITE_GEMINI_MODEL: ${VITE_GEMINI_MODEL:-gemini-2.5-flash}
+    image: silupa:latest
+    container_name: silupa
+    ports:
+      - "127.0.0.1:8888:8888"
+    restart: unless-stopped
